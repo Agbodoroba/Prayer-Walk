@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
+/* Tokens follow docs/tolan-design-language.md: cream paper, navy ink, sky-blue CTAs, pastel cards. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f8f6ee;
+  --layer-1: #efece3;
+  --layer-2: #e4e0d4;
+  --stroke: #e6e2d6;
+  --accent-1: #0a79c4;
+  --accent-1-bg: #ddf0fb;
+  /* Accent for text on --accent-1-bg: 6.04:1 (the base accent is only 3.95:1 there). */
+  --accent-strong: #075c94;
+  --text-primary: #23263a;
+  --text-secondary: #5f6272;
+  --grey: #8e8f99;
+
+  --surface: #ffffff;
+  --ink: #262a3d;
+  /* Selected chip fill. */
+  --ink-bg: #e8f3ff;
+  --sky-top: #7accea;
+  --sky-bottom: #d4eef7;
+  --grass: #86c04a;
+  --grass-dark: #6fa83a;
+  --pink: #f7738f;
+  --pink-bg: #ffe1e7;
+  --sun: #ffd23f;
+  --lime: #8ccb3f;
+
+  --scripture-bg: #ffe1e7;
+  --success: #4f9a24;
+  --success-bg: #ebf6dd;
+  --warning: #8a5a00;
+  --warning-bg: #fff3d1;
+  --danger: #d9443b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-layer-1: var(--layer-1);
+  --color-layer-2: var(--layer-2);
+  --color-stroke: var(--stroke);
+  --color-accent: var(--accent-1);
+  --color-accent-bg: var(--accent-1-bg);
+  --color-accent-strong: var(--accent-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-grey: var(--grey);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-bg: var(--ink-bg);
+  --color-sky-top: var(--sky-top);
+  --color-sky-bottom: var(--sky-bottom);
+  --color-grass: var(--grass);
+  --color-pink: var(--pink);
+  --color-pink-bg: var(--pink-bg);
+  --color-sun: var(--sun);
+  --color-lime: var(--lime);
+  --color-scripture: var(--scripture-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-figtree);
+  --font-serif: var(--font-newsreader);
+
+  --shadow-soft: 0 6px 24px -8px rgb(35 38 58 / 0.18);
+  --shadow-float: 0 10px 30px -10px rgb(35 38 58 / 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--layer-2);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+}
+
+/* In the base layer so component utilities (e.g. outline-none on fields that
+   draw their own focus border) can override it, avoiding double outlines. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-1);
+    outline-offset: 2px;
+  }
+}
+
+/* Settings reminder time is shown as plain link-style text: hide the browser's
+   picker icon (the whole value opens the picker via showPicker). */
+.time-pill::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* Faint topographic contour lines on paper screens ("Your path"). */
+.paper-contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' fill='none' stroke='%23d9d3c2' stroke-width='1' opacity='.55'%3E%3Cpath d='M-20 60c60-30 120 20 180-5s110-50 220-10'/%3E%3Cpath d='M-20 100c70-25 110 25 190 0s120-40 210-5'/%3E%3Cpath d='M-20 150c50-15 130 35 200 5s110-35 200 0'/%3E%3Cpath d='M-20 210c80-35 120 15 190-5s130-30 210 10'/%3E%3Cpath d='M-20 270c60-20 140 30 200 0s100-30 200 5'/%3E%3Cpath d='M-20 320c70-25 120 25 190 0s120-35 210 0'/%3E%3C/svg%3E");
+  background-size: 360px 360px;
+  background-repeat: repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

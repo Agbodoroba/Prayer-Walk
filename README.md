@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Selah: Scripture-grounded prayer (frontend)
 
-## Getting Started
+> Tell me what you want to pray about. I'll structure 10 minutes of Scripture-grounded prayer for you.
 
-First, run the development server:
+This is a mobile-first frontend for the whole loop: **Theme → Generate → Pray → Complete → Reminder**. It runs without a backend. The AI service is mocked behind the same contract a real API would use, and all state is kept in `localStorage`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000. Use a phone-width viewport.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Screens
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | PRD section | Notes |
+|---|---|---|
+| `/onboarding` | §4.1 | Duration, prayer time and days, translation. **No notification prompt here.** |
+| `/` | §4.2, alt flow B | "Today's prayer" hero card, "Give me a theme", 7-day rhythm, saved prayers. Gentle "Ready when you are" copy after a missed day. |
+| `/create` | alt flows A and D | Theme input with example and category chips, duration, optional focus and testament filter. |
+| `/generate` | §4.3, failure flows | Named stages ("Verifying references"…), a slow-state notice, **Retry / Use saved guide** on failure. |
+| `/guide/[id]` | alt flow C | Outline preview, save, **Go deeper** (doubles the length and keeps the verses already prayed). |
+| `/pray/[id]` | §4.4 | 3-2-1 intro, one step per screen, segmented progress, per-prompt timer with a chime, pause, +1 min, end early (saved if at least 30s). Keeps the screen awake. |
+| `/complete/[id]` | §4.5 | Duration, summary rows, week dots, save or pray again. **Reminder permission is requested here**, after the first prayer. |
+| `/history` | streaks | "X of the last 7 days" comes first, then streak, then a 4-week grid. Sessions and saved guides. |
+| `/settings` | | Reminder time and days, handling for blocked notifications, defaults, reset. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Key decisions
 
-## Learn More
+- **Scripture can't be hallucinated.** The generator may only cite passages from `src/lib/scripture.ts`, a curated library. Every reference is resolved through `verifyReference()` when rendered, and an unverified reference shows *"We're checking this reference before showing it"* instead of text.
+- **The content types look different.** Scripture uses a serif font on a tinted block with a reference and a verified badge. Meditate is an italic question. Pray is plain text. The prompt is a dashed, timed card. "Why this verse" is a disclosure.
+- **Weak or broad themes are flagged, not stretched.** A theme like "prayer" or "blockchain" gets a visible note explaining which Scriptures were used instead.
+- **Translations:** KJV text is shown because it's public domain. NIV, ESV, NKJV and NLT show the reference only until licensing is in place.
+- **Consistency without shame:** there are no broken-streak screens, and early exits count.
 
-To learn more about Next.js, take a look at the following resources:
+## Swapping in a real backend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Replace `generateGuide()` in `src/lib/generator.ts` with an API call that returns a `PrayerGuide` (`src/lib/types.ts`). Keep the `verifyReference` pass on the client. Scripture steps store a `ref` only, never free text.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Reminders are a stand-in: `ReminderWatcher` fires a web notification at the chosen time only while the app is open. A native or PWA build should hand the schedule to the OS.
 
-## Deploy on Vercel
+## Test hooks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Put `#fail` anywhere in a theme to trigger the generation failure screen. Going offline triggers it too.
+- Use a theme like `prayer` to see the broad-theme note, or `blockchain` to see the weak-match note.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Visual language
+
+The UI follows a Tolan-inspired language extracted from Mobbin. See [docs/tolan-design-language.md](docs/tolan-design-language.md) for the full brief. In short:
+
+- Cream paper backgrounds, navy ink text, sky-blue pill CTAs and pastel cards.
+- A sky-and-hills scene with a cloud edge for hero moments. A night variant is used before prayer.
+- **Pip**, an original cloud-lamb guide (`src/components/pip.tsx`), speaks in bubbles at key moments and has five moods: happy, calm, cheer, thinking and concerned.
+- Serif type for Scripture and reflection, and bold Figtree for the UI.
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4, Framer Motion, Zod (validates persisted state), lucide-react.
+
+```
+src/
+  app/(tabs)/            Today, Create, History, Settings (bottom nav)
+  app/onboarding|generate|guide|pray|complete
+  components/ui/         Button, Chip/OptionCard/Segmented, Sheet, progress (segments, ring, week dots)
+  components/            Pip, Scene, SpeechBubble, Confetti, VerseBlock, BottomNav, ReminderWatcher
+  lib/                   types, scripture library, generator (mock AI), store, streak, chime
+```
