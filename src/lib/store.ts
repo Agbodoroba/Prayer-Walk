@@ -21,7 +21,6 @@ const stepSchema = z.discriminatedUnion("kind", [
 const guideSchema = z.object({
   id: z.string(),
   theme: z.string(),
-  focus: z.string().optional(),
   category: z.string(),
   durationMin: z.number(),
   translation: z.enum(TRANSLATIONS),
@@ -50,6 +49,8 @@ const persistedSchema = z.object({
     name: z.string(),
     durationMin: z.number(),
     translation: z.enum(TRANSLATIONS),
+    // Default keeps data saved before this preference existed valid.
+    testament: z.enum(["all", "OT", "NT"]).default("all"),
     reminderTime: z.string(),
     reminderDays: z.array(z.number()),
     reminderEnabled: z.boolean(),
@@ -61,8 +62,7 @@ const persistedSchema = z.object({
   pendingRequest: z
     .object({
       theme: z.string(),
-      focus: z.string().optional(),
-      durationMin: z.number(),
+          durationMin: z.number(),
       testament: z.enum(["all", "OT", "NT"]),
       deeperOf: z.string().optional(),
     })
@@ -89,6 +89,7 @@ const initialState: AppState = {
     name: "",
     durationMin: 10,
     translation: "KJV",
+    testament: "all",
     reminderTime: "07:00",
     reminderDays: [0, 1, 2, 3, 4, 5, 6],
     reminderEnabled: false,

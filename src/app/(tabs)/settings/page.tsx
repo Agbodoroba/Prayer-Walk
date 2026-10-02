@@ -131,6 +131,19 @@ export default function SettingsPage() {
               options={DURATIONS.map((d) => ({ value: d, label: `${d} min` }))}
             />
           </div>
+          <div>
+            <p className="mb-2 text-sm font-medium text-text-secondary">Scriptures from</p>
+            <Segmented
+              label="Scriptures from"
+              value={prefs.testament}
+              onChange={(v) => actions.updatePrefs({ testament: v })}
+              options={[
+                { value: "all", label: "Whole Bible" },
+                { value: "OT", label: "Old Testament" },
+                { value: "NT", label: "New Testament" },
+              ]}
+            />
+          </div>
           {/* Settings row that opens a picker (Tripadvisor / Grab pattern): label, current value, chevron. */}
           <button
             type="button"

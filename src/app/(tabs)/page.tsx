@@ -48,7 +48,7 @@ export default function HomePage() {
   const saved = guides.filter((g) => g.saved);
 
   const prepare = (t: string) => {
-    actions.setPendingRequest({ theme: t, durationMin: prefs.durationMin, testament: "all" });
+    actions.setPendingRequest({ theme: t, durationMin: prefs.durationMin, testament: prefs.testament });
     router.push("/generate");
   };
 

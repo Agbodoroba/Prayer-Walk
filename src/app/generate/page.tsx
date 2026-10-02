@@ -135,7 +135,6 @@ export default function GeneratePage() {
           {base ? "Going deeper into" : "Preparing"} a {request.durationMin}-minute prayer
         </p>
         <h1 className="mt-1 font-serif text-[34px] leading-tight text-ink">{request.theme.replace("#fail", "").trim()}</h1>
-        {request.focus ? <p className="mt-1 text-text-secondary">Focus: {request.focus}</p> : null}
 
         {/* Named stages make the verification step visible (Wabi / Noom pattern) */}
         <ol className="mt-6 flex flex-col gap-4 rounded-[24px] bg-surface p-5 shadow-[var(--shadow-soft)]" aria-live="polite">

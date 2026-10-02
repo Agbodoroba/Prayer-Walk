@@ -125,7 +125,7 @@ export function composeGuide(
   base?: PrayerGuide,
 ): PrayerGuide {
   const theme = request.theme.trim();
-  const matched = matchCategories(`${theme} ${request.focus ?? ""}`);
+  const matched = matchCategories(theme);
   const categories = matched.length ? matched.slice(0, 2) : FALLBACK;
   const rand = seededRandom(hash(`${theme}|${new Date().toDateString()}|${variant}`));
 
@@ -159,7 +159,6 @@ export function composeGuide(
   const total = request.durationMin * 60;
   const bookend = round15(total * 0.12);
   const perPoint = round15((total - bookend * 2) / Math.max(verses.length, 1));
-  const focusLine = request.focus ? ` Bring your ${request.focus.toLowerCase()} into this.` : "";
   const categoryLabel = CATEGORIES[categories[0]].label.toLowerCase();
 
   const steps: Step[] = [
@@ -177,7 +176,7 @@ export function composeGuide(
       seconds: perPoint,
       meditate: v.meditate,
       pray: v.pray,
-      prompt: `${v.prompt}${focusLine}`,
+      prompt: v.prompt,
     })),
     {
       id: "closing",
@@ -191,7 +190,6 @@ export function composeGuide(
   return {
     id: crypto.randomUUID(),
     theme,
-    focus: request.focus?.trim() || undefined,
     category: categories[0],
     durationMin: request.durationMin,
     translation,

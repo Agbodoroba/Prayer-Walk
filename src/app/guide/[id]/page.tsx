@@ -53,7 +53,6 @@ export default function GuidePage() {
   const goDeeper = () => {
     actions.setPendingRequest({
       theme: guide.theme,
-      focus: guide.focus,
       durationMin: Math.min(guide.durationMin * 2, 60),
       testament: guide.testament,
       deeperOf: guide.id,
@@ -83,7 +82,6 @@ export default function GuidePage() {
           {CATEGORIES[guide.category].label}
         </span>
         <h1 className="mt-3 font-serif text-[38px] leading-[1.05] text-ink">{guide.theme}</h1>
-        {guide.focus ? <p className="mt-1 text-text-secondary">Focus: {guide.focus}</p> : null}
 
         <dl className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-text-secondary [&>div]:rounded-full [&>div]:bg-surface [&>div]:px-3 [&>div]:py-1.5 [&>div]:shadow-[var(--shadow-soft)]">
           <div className="flex items-center gap-1.5">

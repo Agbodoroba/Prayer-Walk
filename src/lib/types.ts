@@ -81,7 +81,6 @@ export interface GuideNote {
 export interface PrayerGuide {
   id: string;
   theme: string;
-  focus?: string;
   category: CategoryId;
   durationMin: number;
   translation: Translation;
@@ -106,7 +105,6 @@ export interface PrayerSession {
 
 export interface GuideRequest {
   theme: string;
-  focus?: string;
   durationMin: number;
   testament: TestamentFilter;
   /** Set when "Go deeper" expands an existing guide. */
@@ -118,6 +116,8 @@ export interface Preferences {
   name: string;
   durationMin: number;
   translation: Translation;
+  /** Which part of the Bible prayer guides draw Scripture from. */
+  testament: TestamentFilter;
   reminderTime: string; // "HH:MM"
   reminderDays: number[]; // 0 = Sunday
   reminderEnabled: boolean;
