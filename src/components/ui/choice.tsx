@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 interface ChipProps extends ComponentProps<"button"> {
   selected?: boolean;
-  /** "day" is the reminder-day style; "default" is used for theme/category suggestions. */
+  /** "default" is for chips on the page background; "day" (outlined) is for chips inside white cards. */
   variant?: "default" | "day";
 }
 
@@ -14,12 +14,14 @@ const chipVariants = {
     on: "bg-ink text-white",
     off: "bg-layer-1 text-text-primary hover:bg-layer-2",
   },
-  // Reminder days: selected vs unselected is carried by fill (#e8f3ff vs #f5f7fa) plus blue text;
-  // aria-pressed conveys state to assistive tech. accent-strong on #e8f3ff is 6.3:1 (passes AA).
+  // Reminder days: both states are white chips with a 1.5px outline, so toggling never shifts layout.
+  // Selected: blue outline and text (border 4.3:1 on the cream page; accent-strong text 7.1:1).
+  // Unselected: neutral grey outline, so the chip stays visible on cream instead of blending in.
+  // aria-pressed conveys state to assistive tech.
   day: {
-    base: "font-normal",
-    on: "bg-ink-bg text-accent-strong",
-    off: "bg-[#f5f7fa] text-text-primary hover:bg-[#e9edf2]",
+    base: "font-normal border-[1.5px] bg-surface",
+    on: "border-accent text-accent-strong",
+    off: "border-[#d5d9e0] text-text-primary hover:border-grey",
   },
 } as const;
 
@@ -31,7 +33,7 @@ export function Chip({ selected, variant = "default", className, type = "button"
       type={type}
       aria-pressed={selected}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors",
+        "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm transition-colors select-none",
         v.base,
         selected ? v.on : v.off,
         className,

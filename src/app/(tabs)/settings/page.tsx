@@ -7,10 +7,10 @@ import { actions, useAppState } from "@/lib/store";
 import { useOnboardingGuard } from "@/lib/use-onboarding-guard";
 import { getPermission, requestPermission, type PermissionState } from "@/lib/notifications";
 import { DURATIONS, TRANSLATIONS, TRANSLATION_NAMES } from "@/lib/types";
-import { WEEKDAY_SHORT } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { Chip, Segmented } from "@/components/ui/choice";
+import { Segmented } from "@/components/ui/choice";
+import { ReminderSchedule } from "@/components/reminder-schedule";
 import { Callout, SectionLabel, Skeleton } from "@/components/ui/layout";
 import { Sheet } from "@/components/ui/sheet";
 
@@ -42,7 +42,6 @@ export default function SettingsPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [pickTranslation, setPickTranslation] = useState(false);
   const nameId = useId();
-  const timeId = useId();
 
   if (!ready) return <Skeleton className="m-5 h-72" />;
 
@@ -70,46 +69,21 @@ export default function SettingsPage() {
 
       <section>
         <SectionLabel>Daily reminder</SectionLabel>
-        <div className="rounded-[24px] bg-surface shadow-[var(--shadow-soft)]">
-          <div className="flex items-center justify-between gap-4 px-4 py-4">
-            <div>
-              <p className="font-bold">Remind me to pray</p>
-              <p className="text-sm text-text-secondary">A gentle nudge with your prayer ready.</p>
+        <ReminderSchedule
+          time={prefs.reminderTime}
+          days={prefs.reminderDays}
+          onTimeChange={(reminderTime) => actions.updatePrefs({ reminderTime })}
+          onToggleDay={toggleDay}
+          header={
+            <div className="flex items-center justify-between gap-4 px-4 py-4">
+              <div>
+                <p className="font-bold">Remind me to pray</p>
+                <p className="text-sm text-text-secondary">A gentle nudge with your prayer ready.</p>
+              </div>
+              <Toggle checked={prefs.reminderEnabled} onChange={setReminder} label="Daily reminder" />
             </div>
-            <Toggle checked={prefs.reminderEnabled} onChange={setReminder} label="Daily reminder" />
-          </div>
-          <div className="flex items-center justify-between border-t border-stroke px-4 py-3">
-            <label htmlFor={timeId} className="font-medium">
-              Time
-            </label>
-            <input
-              id={timeId}
-              type="time"
-              value={prefs.reminderTime}
-              onChange={(e) => e.target.value && actions.updatePrefs({ reminderTime: e.target.value })}
-              // Whole value opens the picker, not just the (hidden) native indicator.
-              onClick={(e) => e.currentTarget.showPicker?.()}
-              // Plain blue text reads as tappable, like the app's text links (4.62:1 on white).
-              className="time-pill cursor-pointer rounded-md bg-transparent px-1 text-[17px] font-semibold text-accent tabular-nums outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
-            />
-          </div>
-          <fieldset className="border-t border-stroke px-4 py-3">
-            <legend className="sr-only">Reminder days</legend>
-            <div className="flex flex-wrap gap-1.5">
-              {WEEKDAY_SHORT.map((label, d) => (
-                <Chip
-                  variant="day"
-                  key={label}
-                  selected={prefs.reminderDays.includes(d)}
-                  onClick={() => toggleDay(d)}
-                  className="h-8 px-3 text-[13px]"
-                >
-                  {label}
-                </Chip>
-              ))}
-            </div>
-          </fieldset>
-        </div>
+          }
+        />
         {permission === "denied" ? (
           <Callout tone="warning" className="mt-3">
             Notifications are blocked for this site, so reminders can&apos;t arrive. Allow notifications in your browser&apos;s site settings, then turn the reminder on again.

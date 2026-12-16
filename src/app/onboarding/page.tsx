@@ -6,13 +6,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookOpenText, ChevronLeft, Sparkles, Timer } from "lucide-react";
 import { actions, useAppState } from "@/lib/store";
 import { DURATIONS, TRANSLATIONS, type Translation } from "@/lib/types";
-import { WEEKDAY_SHORT } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Zoe } from "@/components/zoe";
 import { Scene } from "@/components/scene";
 import { SpeechBubble } from "@/components/speech-bubble";
 import { cn } from "@/lib/cn";
-import { Chip, OptionCard } from "@/components/ui/choice";
+import { OptionCard } from "@/components/ui/choice";
+import { ReminderSchedule } from "@/components/reminder-schedule";
 import { BottomActions, Callout } from "@/components/ui/layout";
 
 const DURATION_COPY: Record<(typeof DURATIONS)[number], string> = {
@@ -174,25 +174,9 @@ export default function OnboardingPage() {
             <>
               <h1 className="text-[26px] leading-tight font-extrabold tracking-tight">When do you usually pray?</h1>
               <p className="mt-2 text-text-secondary">We&apos;ll have your prayer guide ready by then.</p>
-              <label className="mt-8 block">
-                <span className="text-sm font-medium text-text-secondary">Prayer time</span>
-                <input
-                  type="time"
-                  value={reminderTime}
-                  onChange={(e) => setTime(e.target.value || "07:00")}
-                  className="mt-2 h-16 w-full rounded-[20px] bg-surface px-5 text-3xl font-extrabold tabular-nums shadow-[var(--shadow-soft)] outline-none focus:ring-2 focus:ring-accent"
-                />
-              </label>
-              <fieldset className="mt-6">
-                <legend className="text-sm font-medium text-text-secondary">Days</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {WEEKDAY_SHORT.map((label, d) => (
-                    <Chip variant="day" key={label} selected={reminderDays.includes(d)} onClick={() => toggleDay(d)}>
-                      {label}
-                    </Chip>
-                  ))}
-                </div>
-              </fieldset>
+              <div className="mt-8">
+                <ReminderSchedule time={reminderTime} days={reminderDays} onTimeChange={setTime} onToggleDay={toggleDay} />
+              </div>
               <Callout className="mt-8">
                 <span className="font-semibold">No permission prompt yet.</span>{" "}
                 We&apos;ll ask about reminders after your first prayer, once you&apos;ve seen what they lead to.

@@ -51,7 +51,8 @@ export function Callout({
       role={tone === "warning" ? "alert" : "note"}
       className={cn(
         "flex gap-3 rounded-2xl px-4 py-3 text-sm leading-relaxed",
-        tone === "warning" ? "bg-warning-bg text-warning" : "bg-accent-bg text-ink",
+        // Every banner uses the yellow surface; the icon (info vs alert) carries the difference.
+        "bg-warning-bg text-warning",
         className,
       )}
     >
