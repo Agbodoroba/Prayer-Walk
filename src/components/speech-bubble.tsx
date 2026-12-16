@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Pip's line of dialogue: white bubble, soft shadow, little tail (Tolan chat bubble). */
+/** Zoe's line of dialogue: white bubble, soft shadow, little tail (Tolan chat bubble). */
 export function SpeechBubble({
   children,
   tail = "bottom-left",

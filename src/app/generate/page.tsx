@@ -9,7 +9,7 @@ import { GENERATION_STAGES, GenerationError, generateGuide } from "@/lib/generat
 import { cn } from "@/lib/cn";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { BottomActions } from "@/components/ui/layout";
-import { Pip } from "@/components/pip";
+import { Zoe } from "@/components/zoe";
 import { Scene } from "@/components/scene";
 import { SpeechBubble } from "@/components/speech-bubble";
 
@@ -82,7 +82,7 @@ export default function GeneratePage() {
               ? "Hmm, I can't reach the prayer service. Are you offline?"
               : "Oh no, the prayer service didn't answer me in time."}
           </SpeechBubble>
-          <Pip mood="concerned" size={120} className="mt-3" />
+          <Zoe mood="concerned" size={120} className="mt-3" />
           <h1 className="mt-6 text-2xl font-extrabold tracking-tight" role="alert">
             We couldn&apos;t prepare your prayer guide.
           </h1>
@@ -126,7 +126,7 @@ export default function GeneratePage() {
           <SpeechBubble tail="bottom" className="font-semibold" key={stage}>
             {GENERATION_STAGES[Math.min(stage, GENERATION_STAGES.length - 1)]}…
           </SpeechBubble>
-          <Pip mood="thinking" size={116} />
+          <Zoe mood="thinking" size={116} />
         </div>
       </Scene>
 

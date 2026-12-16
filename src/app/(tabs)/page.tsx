@@ -12,10 +12,10 @@ import { formatLongDate, greeting } from "@/lib/format";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { SectionLabel, Skeleton } from "@/components/ui/layout";
 import { WeekDots } from "@/components/ui/progress";
-import { Pip, type PipMood } from "@/components/pip";
+import { Zoe, type ZoeMood } from "@/components/zoe";
 import { Scene } from "@/components/scene";
 import { SpeechBubble } from "@/components/speech-bubble";
-import { ActionCardButton, ActionCardLink, PipPicksArt, WriteArt } from "@/components/action-card";
+import { ActionCardButton, ActionCardLink, ZoePicksArt, WriteArt } from "@/components/action-card";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
 const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } };
@@ -52,8 +52,8 @@ export default function HomePage() {
     router.push("/generate");
   };
 
-  // Pip speaks for the app at the key moment of the day (Tolan pattern).
-  const pip: { mood: PipMood; line: string } = cardPrayed
+  // Zoe speaks for the app at the key moment of the day (Tolan pattern).
+  const zoe: { mood: ZoeMood; line: string } = cardPrayed
     ? { mood: "cheer", line: "That was beautiful. Pray it again anytime, or rest in it." }
     : rhythm.returning
       ? { mood: "happy", line: "Ready when you are. No catching up needed, just today." }
@@ -72,9 +72,9 @@ export default function HomePage() {
           </h1>
         </motion.header>
         <div className="mt-5 flex items-end gap-2 px-4">
-          <Pip mood={pip.mood} size={120} className="shrink-0" />
+          <Zoe mood={zoe.mood} size={120} className="shrink-0" />
           <SpeechBubble tail="left" className="mb-20 max-w-[210px]" delay={0.25}>
-            {pip.line}
+            {zoe.line}
           </SpeechBubble>
         </div>
       </Scene>
@@ -137,9 +137,9 @@ export default function HomePage() {
           <ActionCardLink href="/create" art={<WriteArt />} title="Your theme" hint="Write your own" action="add" />
           <ActionCardButton
             onClick={() => prepare(randomTheme(theme))}
-            art={<PipPicksArt />}
+            art={<ZoePicksArt />}
             title="Surprise me"
-            hint="Pip picks one"
+            hint="Zoe picks one"
             action="go"
           />
         </motion.div>

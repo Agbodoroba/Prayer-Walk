@@ -14,7 +14,7 @@ import { SegmentedProgress, TimerRing } from "@/components/ui/progress";
 import { Sheet } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/layout";
 import { VerseBlock } from "@/components/verse-block";
-import { Pip } from "@/components/pip";
+import { Zoe } from "@/components/zoe";
 import { Scene } from "@/components/scene";
 import { SpeechBubble } from "@/components/speech-bubble";
 
@@ -179,7 +179,7 @@ function Session({ guide }: { guide: PrayerGuide }) {
             <SpeechBubble tail="bottom" className="max-w-[250px] text-center">
               Let&apos;s slow down together. I&apos;ll keep time for you.
             </SpeechBubble>
-            <Pip mood="calm" size={112} />
+            <Zoe mood="calm" size={112} />
           </div>
         </Scene>
         <div className="flex flex-1 flex-col px-6 pt-2">
@@ -229,7 +229,7 @@ function Session({ guide }: { guide: PrayerGuide }) {
                   {count}
                 </motion.span>
               </AnimatePresence>
-              <Pip mood="calm" size={84} className="mt-8" />
+              <Zoe mood="calm" size={84} className="mt-8" />
               <p className="mt-6 max-w-60 text-center text-sm text-white/75">Take a slow breath. Be still, and know that He is God.</p>
             </motion.div>
           ) : null}

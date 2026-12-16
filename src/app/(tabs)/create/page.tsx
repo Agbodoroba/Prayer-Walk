@@ -10,7 +10,7 @@ import { randomTheme } from "@/lib/generator";
 import { DURATIONS } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { Pip } from "@/components/pip";
+import { Zoe } from "@/components/zoe";
 import { Chip, Segmented } from "@/components/ui/choice";
 import { SectionLabel, Skeleton } from "@/components/ui/layout";
 
@@ -50,7 +50,7 @@ export default function CreatePage() {
           <h1 className="text-[30px] leading-[1.1] font-extrabold tracking-tight">What&apos;s on your heart today?</h1>
           <p className="mt-2 text-text-secondary">A few words is enough. I&apos;ll find the Scriptures.</p>
         </div>
-        <Pip mood={theme ? "happy" : "thinking"} size={72} className="-mb-2 shrink-0" />
+        <Zoe mood={theme ? "happy" : "thinking"} size={72} className="-mb-2 shrink-0" />
       </div>
 
       {/* Prompt field with inline "Give me a theme" (Canva "Inspire me" pattern) */}

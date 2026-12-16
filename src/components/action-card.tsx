@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Pip } from "./pip";
+import { Zoe } from "./zoe";
 
 /**
  * Quick action tile: white card, illustration that says what it does, and a
@@ -79,15 +79,15 @@ export function WriteArt() {
   );
 }
 
-/** Pip in the sky, mid-thought: "Pip picks for you". */
-export function PipPicksArt() {
+/** Zoe in the sky, mid-thought: "Zoe picks for you". */
+export function ZoePicksArt() {
   return (
     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--sky-top), var(--sky-bottom))" }}>
       <svg viewBox="0 0 160 96" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-8 w-full" aria-hidden>
         <path d="M0 60 C40 40 90 44 160 58 V96 H0Z" fill="var(--grass)" />
       </svg>
       <div className="absolute right-4 -bottom-1">
-        <Pip mood="thinking" size={56} />
+        <Zoe mood="thinking" size={56} />
       </div>
       <span
         aria-hidden

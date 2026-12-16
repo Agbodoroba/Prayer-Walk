@@ -8,7 +8,7 @@ import { actions, useAppState } from "@/lib/store";
 import { DURATIONS, TRANSLATIONS, type Translation } from "@/lib/types";
 import { WEEKDAY_SHORT } from "@/lib/format";
 import { Button } from "@/components/ui/button";
-import { Pip } from "@/components/pip";
+import { Zoe } from "@/components/zoe";
 import { Scene } from "@/components/scene";
 import { SpeechBubble } from "@/components/speech-bubble";
 import { cn } from "@/lib/cn";
@@ -107,12 +107,12 @@ export default function OnboardingPage() {
               {/* "Introducing Sam" moment from Tolan onboarding, with Selah's own guide */}
               <Scene className="-mx-5 pt-14 pb-10">
                 <p className="text-center text-[11px] font-bold tracking-[0.18em] text-ink/60 uppercase">Introducing</p>
-                <p className="mt-1 text-center font-serif text-5xl text-ink">Pip</p>
+                <p className="mt-1 text-center font-serif text-5xl text-ink">Zoe</p>
                 <div className="mt-2 flex flex-col items-center gap-3">
                   <SpeechBubble tail="bottom" className="max-w-[260px] text-center" delay={0.3}>
                     Hi! Tell me what&apos;s on your heart, and I&apos;ll guide you through it with Scripture.
                   </SpeechBubble>
-                  <Pip mood="happy" size={130} />
+                  <Zoe mood="happy" size={130} />
                 </div>
               </Scene>
               <h1 className="mt-2 text-[26px] leading-tight font-extrabold tracking-tight">

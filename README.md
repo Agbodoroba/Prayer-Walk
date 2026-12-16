@@ -48,7 +48,7 @@ The UI follows a Tolan-inspired language extracted from Mobbin. See [docs/tolan-
 
 - Cream paper backgrounds, navy ink text, sky-blue pill CTAs and pastel cards.
 - A sky-and-hills scene with a cloud edge for hero moments. A night variant is used before prayer.
-- **Pip**, an original cloud-lamb guide (`src/components/pip.tsx`), speaks in bubbles at key moments and has five moods: happy, calm, cheer, thinking and concerned.
+- **Zoe**, an original cloud-lamb guide (`src/components/zoe.tsx`), speaks in bubbles at key moments and has five moods: happy, calm, cheer, thinking and concerned.
 - Serif type for Scripture and reflection, and bold Figtree for the UI.
 
 ## Stack
@@ -60,6 +60,6 @@ src/
   app/(tabs)/            Today, Create, History, Settings (bottom nav)
   app/onboarding|generate|guide|pray|complete
   components/ui/         Button, Chip/OptionCard/Segmented, Sheet, progress (segments, ring, week dots)
-  components/            Pip, Scene, SpeechBubble, Confetti, VerseBlock, BottomNav, ReminderWatcher
+  components/            Zoe, Scene, SpeechBubble, Confetti, VerseBlock, BottomNav, ReminderWatcher
   lib/                   types, scripture library, generator (mock AI), store, streak, chime
 ```

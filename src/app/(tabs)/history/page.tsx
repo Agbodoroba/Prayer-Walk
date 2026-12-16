@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Bookmark, ChevronRight } from "lucide-react";
-import { Pip } from "@/components/pip";
+import { Zoe } from "@/components/zoe";
 import { useAppState } from "@/lib/store";
 import { useOnboardingGuard } from "@/lib/use-onboarding-guard";
 import { getRhythm, dayKey } from "@/lib/streak";
@@ -158,7 +158,7 @@ export default function HistoryPage() {
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="flex flex-col items-center rounded-[24px] bg-surface px-6 py-8 text-center shadow-[var(--shadow-soft)]">
-      <Pip mood="thinking" size={84} />
+      <Zoe mood="thinking" size={84} />
       <p className="mt-3 font-extrabold">{title}</p>
       <p className="mt-1 text-sm text-text-secondary">{body}</p>
       <ButtonLink href="/create" className="mt-5">

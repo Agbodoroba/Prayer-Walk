@@ -15,7 +15,7 @@ import { Callout, Skeleton } from "@/components/ui/layout";
 import { WeekDots } from "@/components/ui/progress";
 import { Sheet } from "@/components/ui/sheet";
 import { Confetti } from "@/components/confetti";
-import { Pip } from "@/components/pip";
+import { Zoe } from "@/components/zoe";
 import { Scene } from "@/components/scene";
 import { SpeechBubble } from "@/components/speech-bubble";
 
@@ -71,7 +71,7 @@ export default function CompletePage() {
 
   return (
     <main className="flex min-h-dvh flex-col">
-      {/* Celebration moment: confetti + Pip cheering (Tolan affirmation reveal) */}
+      {/* Celebration moment: confetti + Zoe cheering (Tolan affirmation reveal) */}
       <Scene className="pt-12 pb-12">
         <Confetti />
         <div className="flex flex-col items-center gap-3 px-6">
@@ -80,7 +80,7 @@ export default function CompletePage() {
               ? "Every minute with God counts. Thanks for showing up."
               : "Amen! That was beautiful. I'm proud of you."}
           </SpeechBubble>
-          <Pip mood="cheer" size={120} />
+          <Zoe mood="cheer" size={120} />
         </div>
       </Scene>
       <div className="flex flex-1 flex-col px-5">

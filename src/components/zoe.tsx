@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
-export type PipMood = "happy" | "calm" | "cheer" | "thinking" | "concerned";
+export type ZoeMood = "happy" | "calm" | "cheer" | "thinking" | "concerned";
 
 const BODY: Array<[number, number, number]> = [
   [60, 36, 18],
@@ -18,10 +18,10 @@ const BODY: Array<[number, number, number]> = [
 ];
 
 /**
- * Pip: Selah's guide. A fluffy cloud-lamb with a sprout, playing the role
+ * Zoe: Selah's guide. A fluffy cloud-lamb with a sprout, playing the role
  * Tolan's character plays: a friendly face for key moments. Original artwork.
  */
-export function Pip({ mood = "happy", size = 120, className }: { mood?: PipMood; size?: number; className?: string }) {
+export function Zoe({ mood = "happy", size = 120, className }: { mood?: ZoeMood; size?: number; className?: string }) {
   const reduce = useReducedMotion();
   const armsUp = mood === "cheer";
 
@@ -32,7 +32,7 @@ export function Pip({ mood = "happy", size = 120, className }: { mood?: PipMood;
       height={(size * 140) / 120}
       className={cn("overflow-visible", className)}
       role="img"
-      aria-label="Pip, your prayer guide"
+      aria-label="Zoe, your prayer guide"
       animate={reduce ? undefined : mood === "cheer" ? { y: [0, -10, 0] } : { y: [0, -3, 0] }}
       transition={{ duration: mood === "cheer" ? 0.7 : 3.2, repeat: Infinity, ease: "easeInOut" }}
     >
@@ -92,7 +92,7 @@ export function Pip({ mood = "happy", size = 120, className }: { mood?: PipMood;
   );
 }
 
-function Face({ mood }: { mood: PipMood }) {
+function Face({ mood }: { mood: ZoeMood }) {
   const ink = "var(--ink)";
   return (
     <g>
