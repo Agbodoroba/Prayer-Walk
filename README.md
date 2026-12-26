@@ -1,4 +1,4 @@
-# Selah: Scripture-grounded prayer (frontend)
+# Koinonia: Scripture-grounded prayer (frontend)
 
 > Tell me what you want to pray about. I'll structure 10 minutes of Scripture-grounded prayer for you.
 
